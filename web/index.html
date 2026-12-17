@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Second Look: fund the animals who wait longest</title>
-<link rel="stylesheet" href="style.css?v=7">
+<link rel="stylesheet" href="style.css?v=8">
 </head>
 <body>
 <header>
@@ -98,7 +98,8 @@
   <form id="rescForm" class="form">
     <label>Name <input name="name" maxlength="24"></label>
     <label>Species <select name="is_cat"><option value="0">Dog</option><option value="1">Cat</option></select></label>
-    <label>Age in months <input name="age_months" type="number" min="0" max="255" value="12" required></label>
+    <label>Age: years <input name="age_years" type="number" min="0" max="21" value="1" inputmode="numeric" required></label>
+    <label>and months <input name="age_extra" type="number" min="0" max="11" value="0" inputmode="numeric"></label>
     <label>Breed <select name="mixed_breed"><option value="1">Mixed</option><option value="0">Pure breed</option></select></label>
     <label>Sex <select name="gender"><option value="1">Male</option><option value="2">Female</option></select></label>
     <label>Size <select name="maturity_size"><option value="1">Small</option><option value="2" selected>Medium</option><option value="3">Large</option><option value="4">Extra large</option></select></label>
@@ -153,8 +154,8 @@
 
 <footer class="wrap"><p>Built for the PetFinder.my AI Fur Good hackathon. Demo animals are synthetic.</p></footer>
 <script src="vendor/ort/ort.wasm.min.js"></script>
-<script src="model_adoption.js?v=7"></script>
-<script src="app.js?v=7"></script>
-<script src="care.js?v=7"></script>
+<script src="model_adoption.js?v=8"></script>
+<script src="app.js?v=8"></script>
+<script src="care.js?v=8"></script>
 </body>
 </html>

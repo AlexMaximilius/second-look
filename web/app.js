@@ -34,7 +34,7 @@ function makePets(n) {
   }
   return out;
 }
-const ageText = (m) => (m < 12 ? m + (m === 1 ? " month" : " months") : (m / 12 >= 2 ? Math.round(m / 12) + " years" : "1 year"));
+const ageText = (m) => (m < 12 ? m + (m === 1 ? " month" : " months") : (m / 12 >= 2 ? Math.floor(m / 12) + " years" : "1 year"));
 function reasons(p) {
   // Plain-language reading of the listing fields that the validation data ties to long waits.
   const r = [];
@@ -109,7 +109,7 @@ $("#rescForm").addEventListener("submit", (e) => {
   const f = new FormData(e.target), p = { id: "mine-" + Date.now(), mine: true, shelter: "Your listing", quantity: 1, videos: 0, has_second_breed: 0, color1: 1, n_colors: 1 };
   for (const [k, v] of f) p[k] = k === "name" || k === "description" ? String(v).trim() : Number(v);
   p.has_name = p.name ? 1 : 0; p.desc_words = p.description ? p.description.split(/\s+/).length : 0;
-  p.age_months = Math.min(255, Math.max(0, p.age_months || 0)); p.photos = Math.min(30, Math.max(0, p.photos || 0)); p.fee = Math.min(3000, Math.max(0, p.fee || 0));
+  p.age_months = Math.min(255, Math.max(0, Math.round((p.age_years || 0) * 12 + (p.age_extra || 0))));   // the model was trained on ages in months; nobody should have to work that out p.photos = Math.min(30, Math.max(0, p.photos || 0)); p.fee = Math.min(3000, Math.max(0, p.fee || 0));
   p.score = Adoption.score(p);
   pets = pets.filter((x) => !x.mine); pets.push(p); renderQueue();
   const rank = 1 + pets.filter((x) => x.score > p.score).length, out = $("#rescOut"); out.hidden = false; out.replaceChildren();
