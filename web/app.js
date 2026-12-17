@@ -1,6 +1,7 @@
 "use strict";
 // Second Look: static demo. Two models run in the browser; nothing is uploaded.
 const $ = (s) => document.querySelector(s);
+{ const n = document.getElementById("needjs"); if (n) n.hidden = true; }   // scripts are running, so take the warning away
 const el = (t, c, txt) => { const e = document.createElement(t); if (c) e.className = c; if (txt !== undefined) e.textContent = txt; return e; };
 const money = (n) => "$" + n.toFixed(2).replace(/\.00$/, "");
 
@@ -125,6 +126,7 @@ $("#rescForm").addEventListener("submit", (e) => {
 let session = null, photos = [], unlocked = false;
 async function photoSession() {
   if (session) return session;
+  if (typeof WebAssembly !== "object") throw new Error("this browser has WebAssembly switched off, which the photo model needs");
   ort.env.wasm.wasmPaths = new URL("vendor/ort/", document.baseURI).href; ort.env.wasm.numThreads = 1;
   $("#photoStatus").textContent = "Loading the photo model (20 MB, first time only)…";
   session = await ort.InferenceSession.create("assets/photo_model.onnx", { executionProviders: ["wasm"] });
