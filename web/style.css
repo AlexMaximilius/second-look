@@ -58,3 +58,11 @@ dialog h3 { margin: 0 0 6px; }
 footer { color:var(--mute); font-size: 14px; padding: 18px 16px 40px; }
 #cardLink { margin-left: 10px; }
 @media (prefers-reduced-motion: no-preference) { .ph, .pet { transition: box-shadow .15s; } }
+.care { background:var(--card); border:1px solid var(--line); border-radius: 12px; padding: 14px; margin: 12px 0; }
+.care h3 { margin: 0 0 8px; }
+.checks { display:grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 6px 14px; margin-bottom: 10px; }
+.check { display:flex; align-items:center; gap: 8px; min-height: 42px; }
+.check input { width: 22px; height: 22px; min-height: 0; }
+.drop.small { padding: 14px 12px; }
+.row.left { justify-content:flex-start; }
+.amounts .note { align-self:center; }

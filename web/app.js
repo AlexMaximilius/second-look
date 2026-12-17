@@ -201,4 +201,5 @@ $("#cardBtn").onclick = () => {
   try { await Adoption.load(); } catch { $("#queue").textContent = "The long-wait model could not be loaded."; return; }
   const cv = Adoption.cv; $("#cvPrec").textContent = Math.round(cv.top20_precision * 100) + "%"; $("#cvBase").textContent = Math.round(cv.base_rate * 100) + "%";
   pets = makePets(60); pets.forEach((p) => (p.score = Adoption.score(p))); renderQueue();
+  if (typeof Care !== "undefined") Care.render();
 })();

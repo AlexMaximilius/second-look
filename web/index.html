@@ -14,6 +14,7 @@
     <nav>
       <a href="#photo">Best photo</a>
       <a href="#sponsor">Sponsor a long-waiter</a>
+      <a href="#care">Care streak</a>
       <a href="#rescuer">For rescuers</a>
       <a href="#how">How it works</a>
     </nav>
@@ -61,8 +62,16 @@
   <button id="moreBtn">Show more</button>
 </section>
 
+<section id="care">
+  <h2>3. Care streak: your pet's good days fund another's</h2>
+  <p>Tick off your own pet's care each day and add a fresh photo. Every counted day releases a small
+     sponsor match to a shelter animal who is likely to wait a long time, and you can pledge a few dollars
+     of your own for each week you keep it up.</p>
+  <div id="careBox" class="care"></div>
+</section>
+
 <section id="rescuer">
-  <h2>3. For rescuers: add an animal</h2>
+  <h2>4. For rescuers: add an animal</h2>
   <p>Enter a listing to see where it would sit in the queue, and what the estimate rests on.</p>
   <form id="rescForm" class="form">
     <label>Name <input name="name" maxlength="24"></label>
@@ -94,6 +103,12 @@
         Of the animals it ranks in the top fifth, <span id="cvPrec">about 56%</span> were still waiting
         after 100 days, against <span id="cvBase">28%</span> overall. It is wrong often enough that nobody
         should be turned away because of it; it only decides who is shown first.</li>
+    <li><strong>Care-day check.</strong> The same image model decides whether a care-day photo counts.
+        In testing on animals with several photos, it flagged 1.6% of genuinely new photos as reused and
+        caught 84% to 100% of re-saved, shrunk, cropped, brightened, mirrored or bordered copies. It
+        It is much weaker at telling one animal from another (it stops about four in ten photos of a
+        different animal), so it is a filter, not proof: a determined cheat can beat it, which is why the
+        match per day is small and capped.</li>
     <li><strong>Cost.</strong> Both models run on your device. The site is static files, so there is no
         server bill per visitor.</li>
     <li><strong>Money.</strong> In a live deployment, payments would go through the shelter's own payment
@@ -118,5 +133,6 @@
 <script src="vendor/ort/ort.wasm.min.js"></script>
 <script src="model_adoption.js"></script>
 <script src="app.js"></script>
+<script src="care.js"></script>
 </body>
 </html>
