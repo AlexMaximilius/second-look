@@ -1,6 +1,6 @@
 # The Misfits Fund
 
-*Happy, friendly, and just looking for a home.*
+*These happy, friendly dogs and cats are just looking for a home.*
 
 A static web page that helps fund the shelter animals who wait longest. Two small models run in the
 visitor's browser; there is no server-side inference.
