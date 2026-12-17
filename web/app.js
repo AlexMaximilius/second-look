@@ -1,5 +1,5 @@
 "use strict";
-// Second Look: static demo. Two models run in the browser; nothing is uploaded.
+// The Misfits Fund: static demo. Two models run in the browser; nothing is uploaded.
 const $ = (s) => document.querySelector(s);
 { const n = document.getElementById("needjs"); if (n) n.hidden = true; }   // scripts are running, so take the warning away
 const el = (t, c, txt) => { const e = document.createElement(t); if (c) e.className = c; if (txt !== undefined) e.textContent = txt; return e; };
