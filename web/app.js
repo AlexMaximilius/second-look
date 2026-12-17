@@ -140,17 +140,30 @@ function toTensor(img) {
   return new ort.Tensor("float32", out, [1, 3, 224, 224]);
 }
 const loadImg = (file) => new Promise((ok, bad) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => bad(new Error("not an image")); i.src = URL.createObjectURL(file); });
+// A photo taken with the phone's camera from the file chooser lives in a temporary file that some
+// browsers take back as soon as the chooser's value is cleared, and some report it with no file type.
+// So: copy the bytes into memory first, and judge a file by whether it decodes, not by its label.
+async function keepFiles(list) {
+  const out = [];
+  for (const f of [...list]) {
+    if (f.type && !f.type.startsWith("image/")) continue;
+    try { out.push(new File([await f.arrayBuffer()], f.name || "photo.jpg", { type: f.type || "image/jpeg" })); } catch { out.push(f); }
+  }
+  return out;
+}
 async function addFiles(list) {
-  const files = [...list].filter((f) => f.type.startsWith("image/")).slice(0, 12 - photos.length);
-  if (!files.length) { $("#photoStatus").textContent = "Those files are not images this browser can read."; return; }
-  let s; try { s = await photoSession(); } catch (e) { $("#photoStatus").textContent = "The photo model could not load in this browser."; return; }
-  let bad = 0;
+  $("#photoStatus").textContent = "Reading your photo…";
+  const files = (await keepFiles(list)).slice(0, 12 - photos.length);
+  if (!files.length) { $("#photoStatus").textContent = "Nothing was added: those files are not photos this browser can read."; return; }
+  let s; try { s = await photoSession(); } catch (e) { $("#photoStatus").textContent = "The photo model could not load in this browser (" + String(e && e.message || e).slice(0, 80) + ")."; return; }
+  let bad = 0, why = "";
   for (const f of files) {
     $("#photoStatus").textContent = `Scoring ${f.name}…`;
     try { const img = await loadImg(f); const t0 = performance.now(); const o = await s.run({ image: toTensor(img) });
-      photos.push({ img, name: f.name, score: o.score.data[0], pet: o.pet ? o.pet.data[0] : 1, ms: performance.now() - t0 }); } catch { bad++; }
+      photos.push({ img, name: f.name, score: o.score.data[0], pet: o.pet ? o.pet.data[0] : 1, ms: performance.now() - t0 }); } catch (e) { bad++; why = String(e && e.message || e).slice(0, 80); }
   }
-  $("#photoStatus").textContent = bad ? `${bad} file${bad === 1 ? "" : "s"} could not be read and ${bad === 1 ? "was" : "were"} skipped.` : "";
+  $("#photoStatus").textContent = bad ? `${bad} photo${bad === 1 ? "" : "s"} could not be read and ${bad === 1 ? "was" : "were"} skipped (${why}).`
+    : `${photos.length} photo${photos.length === 1 ? "" : "s"} added.`;
   renderPhotos();
 }
 const PET_MIN = 0.10;   // below this the image network sees no dog or cat (flags 1.5% of real pet photos; see notebook)
@@ -179,7 +192,7 @@ function renderPhotos() {
   $("#unlockBox").hidden = unlocked || ok.length < 2; $("#cardBox").hidden = !unlocked || ok.length === 0;
 }
 const drop = $("#drop");
-$("#files").addEventListener("change", (e) => { addFiles(e.target.files); e.target.value = ""; });
+$("#files").addEventListener("change", async (e) => { const input = e.target; await addFiles(input.files); input.value = ""; });
 ["dragenter", "dragover"].forEach((t) => drop.addEventListener(t, (e) => { e.preventDefault(); drop.classList.add("over"); }));
 ["dragleave", "drop"].forEach((t) => drop.addEventListener(t, (e) => { e.preventDefault(); drop.classList.remove("over"); }));
 drop.addEventListener("drop", (e) => addFiles(e.dataTransfer.files));

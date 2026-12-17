@@ -33,7 +33,7 @@ const Care = (() => {
     if (t.counted) { msg.textContent = "Today already counts. Come back tomorrow."; return; }
     if (t.done.length < tasks().length) { msg.textContent = "Tick off the whole list first, then add the photo."; return; }
     let s; try { s = await photoSession(); } catch { msg.textContent = "The photo model could not load in this browser."; return; }
-    let o; try { o = await s.run({ image: toTensor(await loadImg(file)) }); } catch { msg.textContent = "That file could not be read as a photo."; return; }
+    let o; try { o = await s.run({ image: toTensor(await loadImg(file)) }); } catch (e) { msg.textContent = "That file could not be read as a photo (" + String(e && e.message || e).slice(0, 80) + ")."; return; }
     $("#photoStatus").textContent = "";
     if (!o.embed) { msg.textContent = "This copy of the model cannot check photos."; return; }
     if (o.pet.data[0] < PET_MIN) { msg.textContent = "That doesn't look like a dog or cat, so the day is not counted. Try another photo."; return; }
@@ -64,7 +64,9 @@ const Care = (() => {
       c.onchange = () => { t.done = c.checked ? [...new Set([...t.done, i])] : t.done.filter((x) => x !== i); save(); }; l.append(c, document.createTextNode(" " + name)); list.append(l); });
     box.append(list);
     const up = el("label", "drop small"), inp = el("input"); inp.type = "file"; inp.accept = "image/*"; inp.hidden = true;
-    inp.onchange = () => { if (inp.files[0]) addPhoto(inp.files[0]); inp.value = ""; };
+    inp.onchange = async () => { const f = inp.files[0]; if (!f) return;     // copy the bytes before the chooser is cleared (camera photos are temporary files)
+      $("#careMsg").textContent = "Reading your photo…"; let keep = f; try { keep = new File([await f.arrayBuffer()], f.name || "photo.jpg", { type: f.type || "image/jpeg" }); } catch {}
+      inp.value = ""; addPhoto(keep); };
     up.append(inp, el("span", "", t.counted ? "Today is counted ✓" : `Add today's photo of ${st.pet.name}`)); box.append(up);
     const m = el("p", "status"); m.id = "careMsg"; m.setAttribute("role", "status"); box.append(m);
     box.append(el("p", "totals", `Counted days: ${n} · Current streak: ${streak()} · Sponsor match so far: ${money(st.matched || 0)}` + (st.pledged ? ` · Your pledges: ${money(st.pledged)}` : "")));
