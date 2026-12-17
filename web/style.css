@@ -68,3 +68,12 @@ footer { color:var(--mute); font-size: 14px; padding: 18px 16px 40px; }
 .amounts .note { align-self:center; }
 .needjs { background:#fde8e8; color:#7a1212; border-bottom:2px solid #d99; padding: 14px 16px; text-align:center; font-size: 17px; }
 .needjs[hidden] { display:none; }
+.hero .lead { font-size: 18px; }
+.heroPet { display:flex; gap: 12px; align-items:center; background:var(--card); border:2px solid var(--go); border-radius: 12px; padding: 12px; margin: 12px 0; }
+.heroPet .av { width: 56px; height: 56px; border-radius: 12px; display:grid; place-items:center; font-size: 30px; background:#f6e3c5; flex:none; }
+.heroPet .meta { color:var(--mute); font-size: 15px; }
+.steps { padding-left: 22px; }
+.steps li { margin: 6px 0; }
+.jump { display:flex; flex-wrap:wrap; gap: 8px; }
+a.btn { display:inline-block; padding: 10px 14px; border-radius: 8px; background:var(--go); color:#fff; text-decoration:none; min-height: 42px; }
+a.btn:hover { background:var(--go2); }

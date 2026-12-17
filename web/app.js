@@ -95,6 +95,11 @@ function renderQueue() {
   pets.sort((a, b) => b.score - a.score);
   const q = $("#queue"); q.replaceChildren(...pets.slice(0, shown).map(petCard));
   $("#moreBtn").hidden = shown >= pets.length; totals();
+  // The animal at the top of the list is who every payment on this page goes to; show it up front.
+  const top = pets[0], hp = $("#heroPet");
+  if (hp && top) { hp.replaceChildren(el("div", "av", top.is_cat ? "🐱" : "🐶"), el("div", "", ""));
+    hp.lastChild.append(el("strong", "", `Right now your help goes to ${top.name}`), el("div", "meta", `${top.is_cat ? "Cat" : "Dog"}, ${ageText(top.age_months)}, at ${top.shelter}. Estimated chance of still waiting after 100 days: ${Math.round(top.score * 100)}%.` + (Ledger.forPet(top.id) ? ` Raised in this demo: ${money(Ledger.forPet(top.id))}.` : "")));
+    document.querySelectorAll(".heroName").forEach((n) => (n.textContent = top.name)); }
 }
 $("#moreBtn").onclick = () => { shown += 9; renderQueue(); };
 

@@ -4,17 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Second Look: fund the animals who wait longest</title>
-<link rel="stylesheet" href="style.css?v=6">
+<link rel="stylesheet" href="style.css?v=7">
 </head>
 <body>
 <header>
   <div class="wrap">
     <h1>Second Look</h1>
-    <p class="tag">Pick your pet's best photo. Fund the animals who wait longest.</p>
+    <p class="tag">A second look for the shelter animals everyone scrolls past.</p>
     <nav>
       <a href="#photo">Best photo</a>
-      <a href="#sponsor">Sponsor a long-waiter</a>
       <a href="#care">Care streak</a>
+      <a href="#sponsor">Sponsor</a>
       <a href="#rescuer">For rescuers</a>
       <a href="#how">How it works</a>
     </nav>
@@ -28,10 +28,27 @@
 </div>
 <main class="wrap">
 
+<section id="start" class="hero">
+  <h2>What is this?</h2>
+  <p class="lead">Most shelter animals are adopted in weeks. Some wait for months, and every week costs their
+     rescuer food and vet bills. This page turns small things you do with <em>your own</em> pet into a few
+     dollars for one of the animals who is likely to wait longest.</p>
+  <div class="heroPet" id="heroPet"></div>
+  <ol class="steps">
+    <li><strong>Do something for your own pet.</strong> Find its best photo, or tick off its daily care.</li>
+    <li><strong>That releases a little money.</strong> A few dollars from you if you choose, or a sponsor's
+        match for each day you look after your pet.</li>
+    <li><strong>It goes to the animal above.</strong> A model picks who is likely to wait longest, so the
+        money goes where it is needed for longest.</li>
+  </ol>
+  <p class="jump"><a class="btn" href="#photo">I have a pet</a> <a class="btn" href="#sponsor">I just want to help</a>
+     <a class="btn" href="#rescuer">I run a rescue</a></p>
+</section>
+
 <section id="photo">
-  <h2>1. Which photo should lead?</h2>
-  <p>Add two or more photos of the same pet. A small model, running on your device, estimates which one
-     will draw the most attention on a listing. Your photos are never uploaded.</p>
+  <h2>1. Got a pet? Find its best photo</h2>
+  <p>Add two or more photos of your own pet. A small model on your device estimates which one people are
+     most likely to stop and look at, so you know which to post or frame. Your photos are never uploaded.</p>
   <label class="drop" id="drop">
     <input type="file" id="files" accept="image/*" multiple hidden>
     <span>Drop photos here or tap to choose</span>
@@ -41,8 +58,8 @@
   <div id="photoResult" hidden>
     <p id="photoVerdict" class="verdict"></p>
     <div class="unlock" id="unlockBox">
-      <p><strong>Want the full ranking and a share card for the winner?</strong>
-         Pay what you like. All of it goes to the animal at the top of the long-wait list.</p>
+      <p><strong>That one is free. Want all your photos ranked, and a share card of the winner?</strong>
+         Pay what you like. All of it goes to <span class="heroName">the animal who has waited longest</span>.</p>
       <div class="amounts" data-for="unlock">
         <button data-amt="2">$2</button><button data-amt="5" class="on">$5</button><button data-amt="10">$10</button>
       </div>
@@ -57,8 +74,16 @@
   </div>
 </section>
 
+<section id="care">
+  <h2>2. Look after your pet, and a sponsor pays for another's</h2>
+  <p>Tick off your own pet's care each day and add a fresh photo. Every counted day releases a small
+     sponsor match to a shelter animal who is likely to wait a long time, and you can pledge a few dollars
+     of your own for each week you keep it up.</p>
+  <div id="careBox" class="care"></div>
+</section>
+
 <section id="sponsor">
-  <h2>2. Sponsor a long-waiter</h2>
+  <h2>3. No pet? Sponsor one who is waiting</h2>
   <p>Some animals are adopted in days. Others wait for months, and their food and vet bills keep coming.
      A second model estimates, from a listing alone, who is likely to still be waiting after 100 days.
      Those animals are listed first.</p>
@@ -67,16 +92,8 @@
   <button id="moreBtn">Show more</button>
 </section>
 
-<section id="care">
-  <h2>3. Care streak: your pet's good days fund another's</h2>
-  <p>Tick off your own pet's care each day and add a fresh photo. Every counted day releases a small
-     sponsor match to a shelter animal who is likely to wait a long time, and you can pledge a few dollars
-     of your own for each week you keep it up.</p>
-  <div id="careBox" class="care"></div>
-</section>
-
 <section id="rescuer">
-  <h2>4. For rescuers: add an animal</h2>
+  <h2>4. Run a rescue? See where your animal would stand</h2>
   <p>Enter a listing to see where it would sit in the queue, and what the estimate rests on.</p>
   <form id="rescForm" class="form">
     <label>Name <input name="name" maxlength="24"></label>
@@ -136,8 +153,8 @@
 
 <footer class="wrap"><p>Built for the PetFinder.my AI Fur Good hackathon. Demo animals are synthetic.</p></footer>
 <script src="vendor/ort/ort.wasm.min.js"></script>
-<script src="model_adoption.js?v=6"></script>
-<script src="app.js?v=6"></script>
-<script src="care.js?v=6"></script>
+<script src="model_adoption.js?v=7"></script>
+<script src="app.js?v=7"></script>
+<script src="care.js?v=7"></script>
 </body>
 </html>
