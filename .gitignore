@@ -1,0 +1,8 @@
+__pycache__/
+.venv/
+data/
+cache/
+*.npy
+_test/
+notebooks/
+dev_server.py

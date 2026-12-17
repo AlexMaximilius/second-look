@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Second Look: fund the animals who wait longest</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1>Second Look</h1>
+    <p class="tag">Pick your pet's best photo. Fund the animals who wait longest.</p>
+    <nav>
+      <a href="#photo">Best photo</a>
+      <a href="#sponsor">Sponsor a long-waiter</a>
+      <a href="#rescuer">For rescuers</a>
+      <a href="#how">How it works</a>
+    </nav>
+  </div>
+</header>
+<div class="banner">Demo. Every animal here is made up, and checkout is a sandbox: no real money moves.</div>
+<main class="wrap">
+
+<section id="photo">
+  <h2>1. Which photo should lead?</h2>
+  <p>Add two or more photos of the same pet. A small model, running on your device, estimates which one
+     will draw the most attention on a listing. Your photos are never uploaded.</p>
+  <label class="drop" id="drop">
+    <input type="file" id="files" accept="image/*" multiple hidden>
+    <span>Drop photos here or tap to choose</span>
+  </label>
+  <p class="status" id="photoStatus" role="status"></p>
+  <div class="grid" id="photoGrid"></div>
+  <div id="photoResult" hidden>
+    <p id="photoVerdict" class="verdict"></p>
+    <div class="unlock" id="unlockBox">
+      <p><strong>Want the full ranking and a share card for the winner?</strong>
+         Pay what you like. All of it goes to the animal at the top of the long-wait list.</p>
+      <div class="amounts" data-for="unlock">
+        <button data-amt="2">$2</button><button data-amt="5" class="on">$5</button><button data-amt="10">$10</button>
+      </div>
+      <button class="primary" id="unlockBtn">Unlock (sandbox)</button>
+    </div>
+    <div id="cardBox" hidden>
+      <label>Pet's name <input id="cardName" maxlength="24" placeholder="Biscuit"></label>
+      <button id="cardBtn">Make share card</button>
+      <a id="cardLink" download="second-look-card.png" hidden>Download card</a>
+      <canvas id="cardCanvas" width="1080" height="1350" hidden></canvas>
+    </div>
+  </div>
+</section>
+
+<section id="sponsor">
+  <h2>2. Sponsor a long-waiter</h2>
+  <p>Some animals are adopted in days. Others wait for months, and their food and vet bills keep coming.
+     A second model estimates, from a listing alone, who is likely to still be waiting after 100 days.
+     Those animals are listed first.</p>
+  <p class="totals" id="totals"></p>
+  <div class="cards" id="queue"></div>
+  <button id="moreBtn">Show more</button>
+</section>
+
+<section id="rescuer">
+  <h2>3. For rescuers: add an animal</h2>
+  <p>Enter a listing to see where it would sit in the queue, and what the estimate rests on.</p>
+  <form id="rescForm" class="form">
+    <label>Name <input name="name" maxlength="24"></label>
+    <label>Species <select name="is_cat"><option value="0">Dog</option><option value="1">Cat</option></select></label>
+    <label>Age in months <input name="age_months" type="number" min="0" max="255" value="12" required></label>
+    <label>Breed <select name="mixed_breed"><option value="1">Mixed</option><option value="0">Pure breed</option></select></label>
+    <label>Sex <select name="gender"><option value="1">Male</option><option value="2">Female</option></select></label>
+    <label>Size <select name="maturity_size"><option value="1">Small</option><option value="2" selected>Medium</option><option value="3">Large</option><option value="4">Extra large</option></select></label>
+    <label>Coat <select name="fur_length"><option value="1">Short</option><option value="2">Medium</option><option value="3">Long</option></select></label>
+    <label>Vaccinated <select name="vaccinated"><option value="1">Yes</option><option value="2">No</option><option value="3">Not sure</option></select></label>
+    <label>Dewormed <select name="dewormed"><option value="1">Yes</option><option value="2">No</option><option value="3">Not sure</option></select></label>
+    <label>Neutered <select name="sterilized"><option value="1">Yes</option><option value="2">No</option><option value="3">Not sure</option></select></label>
+    <label>Health <select name="health"><option value="1">Healthy</option><option value="2">Minor injury</option><option value="3">Serious injury</option></select></label>
+    <label>Adoption fee <input name="fee" type="number" min="0" max="3000" value="0"></label>
+    <label>Photos on the listing <input name="photos" type="number" min="0" max="30" value="1"></label>
+    <label class="wide">Description <textarea name="description" rows="3" maxlength="2000"></textarea></label>
+    <button class="primary">Score this listing</button>
+  </form>
+  <div id="rescOut" class="resc" hidden></div>
+</section>
+
+<section id="how">
+  <h2>How it works</h2>
+  <ul>
+    <li><strong>Photo model.</strong> A 20 MB image model runs in your browser. On pairs of photos whose real
+        attention scores differed clearly, it picked the stronger one about 73% of the time in testing,
+        and when it sees only a small difference it says so. It is a hint, not a verdict.</li>
+    <li><strong>Long-wait model.</strong> 250 small decision trees, trained on 14,993 past listings.
+        Of the animals it ranks in the top fifth, <span id="cvPrec">about 56%</span> were still waiting
+        after 100 days, against <span id="cvBase">28%</span> overall. It is wrong often enough that nobody
+        should be turned away because of it; it only decides who is shown first.</li>
+    <li><strong>Cost.</strong> Both models run on your device. The site is static files, so there is no
+        server bill per visitor.</li>
+    <li><strong>Money.</strong> In a live deployment, payments would go through the shelter's own payment
+        provider, straight to the shelter. Here they are simulated and stored only in this browser.</li>
+  </ul>
+</section>
+</main>
+
+<dialog id="pay">
+  <form method="dialog" id="payForm">
+    <h3 id="payTitle">Sandbox checkout</h3>
+    <p id="payText"></p>
+    <label class="hp" aria-hidden="true">Leave this empty <input name="website" tabindex="-1" autocomplete="off"></label>
+    <p class="note">Sandbox: no card is asked for and no money moves.</p>
+    <p class="err" id="payErr" role="alert"></p>
+    <div class="row"><button value="cancel" type="button" id="payCancel">Cancel</button>
+      <button class="primary" id="payOk" type="button">Confirm</button></div>
+  </form>
+</dialog>
+
+<footer class="wrap"><p>Built for the PetFinder.my AI Fur Good hackathon. Demo animals are synthetic.</p></footer>
+<script src="vendor/ort/ort.wasm.min.js"></script>
+<script src="model_adoption.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

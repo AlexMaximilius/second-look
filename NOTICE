@@ -1,0 +1,17 @@
+Second Look
+Copyright 2026 Alex Maximilius
+
+This product includes third-party components:
+
+- onnxruntime-web 1.20.1 (web/vendor/ort/), Copyright Microsoft Corporation, MIT License.
+  https://github.com/microsoft/onnxruntime
+
+- EfficientNet-B0 architecture and ImageNet-pretrained weights from torchvision
+  (BSD 3-Clause License, https://github.com/pytorch/vision). The file web/assets/photo_model.onnx
+  contains those pretrained weights, unchanged, plus a linear layer trained for this project.
+  The pretrained weights were trained on ImageNet and remain under their original terms.
+
+- web/assets/photo_model.onnx (the added linear layer) and web/assets/adoption_model.json were
+  trained on the PetFinder.my starter datasets provided for the Kaggle competition
+  "PetFinder.my - AI Fur Good". Those datasets are not included in this repository and are
+  subject to the competition rules.
